@@ -1,3 +1,5 @@
 _review_out/
-index-new.html
-*.py
+shots-*/
+*.png
+*.webp
+!media/**
