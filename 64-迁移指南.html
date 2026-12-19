@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>迁移指南 | 小驴思源插件生态</title>
+<meta name="description" content="从打卡 App、Anki、微信读书、通讯录迁到小驴插件：动机与上手步骤。">
+<style>
+  :root{
+    --ink:#17233b; --ink2:#5d6b85; --brand:#3b82f6; --cyan:#06b6d4; --green:#10b981;
+    --card:#ffffff; --line:#e5e8ee; --soft:#f0f4f9;
+    --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg-wash,linear-gradient(180deg,#fbfdff,#f3f8fb));color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;line-height:1.75}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px}
+  .topbar{height:56px;display:flex;align-items:center;border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.75);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5}
+  .topbar .wrap{width:100%;display:flex;align-items:center;gap:16px}
+  .brand{font-weight:800;display:flex;align-items:center;gap:9px;white-space:nowrap}
+  .brand img{height:20px}
+  .topbar .sp{flex:1}
+  .topbar a{color:#5d6b85;font-size:.9em;margin-left:15px}
+  .topbar a:hover{color:var(--brand)}
+  .pagehead{padding:34px 0 6px}
+  .kick{font-family:var(--mono);font-size:.78em;letter-spacing:.26em;color:#5d6b85;margin-bottom:10px}
+  h1{font-size:2em;font-weight:900;letter-spacing:.01em;margin-bottom:8px}
+  .lead{color:var(--ink2);max-width:44em}
+  section{margin:30px 0 8px}
+  h2{font-size:1.25em;font-weight:800;margin:0 0 14px;padding-left:.8em;position:relative}
+  h2::before{content:"";position:absolute;left:0;top:.15em;bottom:.15em;width:4px;border-radius:2px;
+    background:linear-gradient(180deg,var(--brand),rgba(6,182,212,.8))}
+  .card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:14px 0;
+    box-shadow:0 10px 30px rgba(30,60,110,.07)}
+  table{border-collapse:separate;border-spacing:0;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;font-size:.93em}
+  th{background:var(--soft);font-weight:800;text-align:left}
+  th,td{padding:.55em .9em;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:none}
+  code,.kbd{font-family:var(--mono);font-size:.9em;background:rgba(59,130,246,.09);color:#1d5fd1;border-radius:6px;padding:.12em .5em}
+  .kbd{background:var(--soft);border:1px solid var(--line);box-shadow:0 1px 0 rgba(23,35,59,.12);font-weight:700}
+  .quote{color:#5d6b85;font-style:italic}
+  .g{color:#0b7a5c;font-weight:800}
+  ul{padding-left:1.3em}li{margin:5px 0}
+  .back{margin:44px 0 40px;display:flex;gap:14px;flex-wrap:wrap}
+  .back a{display:inline-block;padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:.92em}
+  .back a:hover{border-color:var(--brand);color:var(--brand)}
+  .note{font-size:.85em;color:#5d6b85;margin-top:8px}
+  @media (max-width:760px){ h1{font-size:1.6em} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span class="brand"><img src="logo.svg" alt="">小驴插件生态</span>
+  <span class="sp"></span>
+  <a href="index.html">官网首页</a><a href="00-系列导读.html">文档导读</a><a href="资源中心.html">资源中心</a><a href="https://github.com/xiaolv-suite">GitHub</a>
+</div></div>
+
+<div class="wrap">
+<div class="pagehead">
+  <div class="kick">XIAOLV SUITE · 资源与速查</div>
+  <h1>迁移指南</h1>
+  <p class="lead">你在别的工具里的数据不必一次搬光——小驴插件的数据都在本地思源里，先轻装上阵，再逐步沉淀。</p>
+</div>
+
+<section>
+<h2>从打卡 App → 小驴打卡</h2>
+<div class="card">
+<p><b>为什么值得迁</b>：打卡 App 的数据在他家服务器（停运/收费风险），且与你的笔记割裂。小驴打卡把习惯数据留在本地思源，心得复盘就在旁边。</p>
+<ul>
+<li>列出你正在坚持的习惯，按类型对号：次数类（喝水）、时长类（专注）、数值类（体重）、戒除类（早睡）——对应 5 大打卡类型</li>
+<li>长辈生日等公农历事项录入打卡事项，自动浮现今日横幅</li>
+<li>旧 App 的历史数据不必补录：从今天开始记录，热力图自然会重新长出来</li>
+</ul>
+<p><a href="20-打卡/20.1-打卡-介绍篇.html">→ 打卡介绍篇</a></p>
+</div>
+</section>
+<section>
+<h2>从 Anki → 小驴闪卡</h2>
+<div class="card">
+<p><b>为什么值得迁</b>：笔记和卡片两边维护、卡片回不到原文语境。小驴闪卡对齐思源 3.9 闪卡 V2 协议，卡片就长在笔记上。</p>
+<ul>
+<li>新卡片直接在笔记里制（选中内容制卡/超级块制卡），不必迁移旧卡组</li>
+<li>复习由思源内核原生 FSRS 调度，与你的笔记更新实时同步</li>
+<li>旧 Anki 卡组可作为「参考答案库」保留，新记忆全部进闪卡</li>
+</ul>
+<p><a href="33-闪卡/33.1-闪卡-介绍篇.html">→ 闪卡介绍篇</a></p>
+</div>
+</section>
+<section>
+<h2>从微信读书/浏览器收藏 → 小驴拾遗</h2>
+<div class="card">
+<p><b>为什么值得迁</b>：收藏夹式管理「存了就不看」。拾遗把它们变成会流动的读库。</p>
+<ul>
+<li>微信读书笔记支持导入；网页剪藏进读库「待分拣」</li>
+<li>伴读阅读器划词高亮、Ghostreader 提问、读完自动写打卡</li>
+<li>金句生成海报、重点原位直转属性闪卡</li>
+</ul>
+<p><a href="21-拾遗/21.1-拾遗-介绍篇.html">→ 拾遗介绍篇</a></p>
+</div>
+</section>
+<section>
+<h2>从通讯录 App → 小驴人脉</h2>
+<div class="card">
+<p><b>为什么值得迁</b>：通讯录只存号码，不存关系。人脉把「谁引荐的、在哪座城、喜好忌口、上次承诺」都放进知识库。</p>
+<ul>
+<li>重点关系先建档（一人一文档），不必全量导入</li>
+<li>会前 3 分钟破冰视图 + 全国 3,237 区县离线地图</li>
+<li>名册级隐私盾：数据全本地</li>
+</ul>
+<p><a href="30-人脉/30.1-人脉-介绍篇.html">→ 人脉介绍篇</a></p>
+</div>
+</section>
+<section>
+<h2>通用原则</h2>
+<div class="card">
+<ul>
+<li><b>轻装上阵</b>：迁移不是搬运历史，是开始新的记录——旧数据留在原地查用即可</li>
+<li><b>数据主权</b>：所有小驴插件数据都是思源原生文档与块属性，随时可导出</li>
+<li><b>渐进采用</b>：先装一款用一周，再让罗盘把其他插件串起来</li>
+</ul>
+</div>
+</section>
+
+<div class="back">
+  <a href="资源中心.html">← 返回资源中心</a>
+  <a href="index.html">官网首页</a>
+  <a href="03-交流群与社区指南.html">交流群与反馈</a>
+</div>
+</div>
+<div style="max-width:1152px;margin:0 auto;padding:0 24px 30px" data-xlv-banner><div style="border:1px solid var(--vp-c-divider);border-radius:14px;padding:16px 22px;background:linear-gradient(120deg,rgba(59,130,246,.07),rgba(16,185,129,.07));display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="font-size:1.1em">💬</span><span style="flex:1;min-width:220px;color:var(--vp-c-text-2);font-size:.92em">用得顺手，或者遇到问题——都欢迎进<b style="color:var(--vp-c-text-1)">交流群</b>聊聊，或在 <b style="color:var(--vp-c-text-1)">GitHub</b> 提个 Issue。</span><a href="/03-%E4%BA%A4%E6%B5%81%E7%BE%A4%E4%B8%8E%E7%A4%BE%E5%8C%BA%E6%8C%87%E5%8D%97.html" style="display:inline-block;padding:8px 18px;border-radius:999px;background:linear-gradient(135deg,#3b82f6,#1d5fd1);color:#fff;font-weight:700;font-size:.88em">交流群与反馈</a><a href="https://github.com/xiaolv-suite/issues" style="display:inline-block;padding:8px 18px;border-radius:999px;border:1px solid var(--vp-c-divider);color:var(--vp-c-text-2);font-weight:700;font-size:.88em">GitHub Issues</a></div></div>
+</body>
+</html>
