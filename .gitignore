@@ -1,5 +1,6 @@
-_review_out/
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
 shots-*/
-*.png
-*.webp
-!media/**
+_review_out/
+buildlog.txt

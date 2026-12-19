@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小驴思源插件生态 · 8 款全本地思源插件 + 共享底座罗盘</title>
+<meta name="description" content="小驴思源插件生态：8 款全本地思源笔记插件 + 共享底座罗盘，覆盖打卡、拾遗、常用、人脉、管家、考试、闪卡与雷切。数据不离开你的电脑，开源可查。">
+<style>
+  :root{
+    --ink:#17233b; --ink2:#5d6b85; --brand:#3b82f6; --cyan:#06b6d4; --green:#10b981;
+    --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{
+    min-height:100vh;color:var(--ink);position:relative;overflow-x:hidden;
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;line-height:1.7;
+    background:
+      radial-gradient(760px 540px at 10% 4%, rgba(59,130,246,.15), transparent 60%),
+      radial-gradient(780px 560px at 90% 10%, rgba(6,182,212,.13), transparent 62%),
+      radial-gradient(860px 640px at 72% 92%, rgba(16,185,129,.13), transparent 62%),
+      linear-gradient(180deg,#fbfdff,#f3fbf9 55%,#f6fbff)}
+  a{color:inherit;text-decoration:none}
+  .blob{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+  .topbar{height:60px;display:flex;align-items:center;position:relative;z-index:5}
+  .topbar .wrap{width:100%;display:flex;align-items:center;gap:16px}
+  .brand{font-weight:800;display:flex;align-items:center;gap:9px;white-space:nowrap;
+    background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);padding:6px 14px;border-radius:999px;backdrop-filter:blur(8px)}
+  .brand img{height:20px}
+  .topbar .sp{flex:1}
+  .topbar a{color:var(--ink2);font-size:.9em;margin-left:16px}
+  .topbar a:hover{color:var(--brand)}
+  .hero{position:relative;z-index:2;text-align:center;padding:40px 24px 30px}
+  .pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.8em;letter-spacing:.18em;
+    color:var(--ink2);background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85);
+    padding:6px 16px;border-radius:999px;backdrop-filter:blur(8px);margin-bottom:20px}
+  h1.head{font-size:3.05em;line-height:1.24;font-weight:900;letter-spacing:.01em;margin:0 auto 16px;max-width:18em}
+  h1.head .g{background:linear-gradient(90deg,#3b82f6,#06b6d4 45%,#10b981);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--ink2);font-size:1.04em;max-width:36em;margin:0 auto 26px}
+  .sub .ink{color:var(--ink)}
+  .ctarow{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:42px}
+  .cta{display:inline-block;padding:12px 32px;border-radius:999px;font-weight:800;color:#fff;letter-spacing:.03em;
+    background:linear-gradient(120deg,#3b82f6,#06b6d4 55%,#10b981);box-shadow:0 12px 30px rgba(31,140,220,.35)}
+  .cta:hover{filter:brightness(1.05)}
+  .quiet{color:var(--ink2);font-weight:600;border-bottom:1.5px solid rgba(23,35,59,.3);padding-bottom:2px}
+  /* glass stage */
+  .stage{position:relative;max-width:900px;margin:0 auto;height:430px}
+  .glass{border-radius:24px;border:1px solid rgba(255,255,255,.8);
+    background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.42));
+    backdrop-filter:blur(14px);box-shadow:0 30px 70px rgba(30,60,110,.18), inset 0 1px 0 rgba(255,255,255,.9)}
+  .gabs{position:absolute;border-radius:24px;overflow:hidden}
+  .gabs img{width:100%;height:100%;object-fit:cover;object-position:top;opacity:.9}
+  .gb1{width:34%;aspect-ratio:16/11;left:4%;top:12%;transform:rotate(-6deg)}
+  .gb2{width:34%;aspect-ratio:16/11;right:4%;top:8%;transform:rotate(5deg)}
+  .gmain{position:absolute;width:64%;left:50%;transform:translateX(-50%);top:26px;z-index:3}
+  .gmain .cap{height:40px;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.7)}
+  .gmain .cap i{width:10px;height:10px;border-radius:50%;background:rgba(23,35,59,.18)}
+  .gmain .cap span{margin-left:8px;font-size:.82em;color:var(--ink2)}
+  .gmain img{display:block;width:100%}
+  .gtag{position:absolute;z-index:4;font-weight:700;font-size:.95em;padding:8px 18px;border-radius:999px;
+    background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(10px);
+    box-shadow:0 10px 24px rgba(30,60,110,.14);white-space:nowrap}
+  .t1{left:12%;top:34px;transform:rotate(-4deg)}
+  .t2{right:10%;top:20px;transform:rotate(3deg)}
+  .t3{right:6%;bottom:66px;transform:rotate(-3deg)}
+  .t4{left:6%;bottom:52px;transform:rotate(2.5deg)}
+  /* sections */
+  section{position:relative;z-index:2;padding:56px 0 8px}
+  .kicker{font-family:var(--mono);font-size:.8em;letter-spacing:.3em;color:var(--ink2);text-align:center;margin-bottom:10px}
+  h2.sec{font-size:1.9em;font-weight:900;text-align:center;margin:0 0 8px}
+  p.secd{color:var(--ink2);text-align:center;max-width:38em;margin:0 auto 34px}
+.pcard{border-left:3px solid transparent;transition:transform .25s,box-shadow .25s}
+  .pcard:hover{transform:translateY(-5px);box-shadow:0 34px 70px rgba(30,60,110,.22)}
+  .pcard.base{border-left-color:var(--brand)}
+  .pcard.rec{border-left-color:var(--green)}
+  .pcard.dom{border-left-color:var(--cyan)}
+  .pcard .shot{position:relative}
+  .pcard .idx{position:absolute;top:26px;left:26px;font-family:var(--mono);font-size:.72em;letter-spacing:.08em;
+    background:rgba(255,255,255,.78);color:var(--ink2);padding:2px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(30,60,110,.12)}
+  .pcard.hub{grid-column:1 / -1;flex-direction:row;align-items:stretch;
+    background:linear-gradient(120deg,rgba(59,130,246,.10),rgba(255,255,255,.62) 45%,rgba(16,185,129,.10))}
+  .pcard.hub .shot{flex:1.15;display:flex;align-items:center}
+  .pcard.hub .body{flex:1;padding:26px 30px;justify-content:center}
+  .pcard.hub h3{font-size:1.3em}
+  @media (max-width:960px){ .pcard.hub{flex-direction:column} .pcard.hub .shot{min-height:0;aspect-ratio:16/8.5} }
+  .pgroup{margin-bottom:30px}
+  .ghead{font-family:var(--mono);font-size:.8em;letter-spacing:.24em;color:var(--ink2);text-align:center;margin:0 0 16px}
+  .pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+    /* scenes */
+  .scene3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .scard{border-radius:24px;padding:26px 28px;border:1px solid rgba(255,255,255,.85);
+    background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,255,255,.5));
+    backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(30,60,110,.14)}
+  .scard .em{font-size:1.6em}
+  .scard h3{margin:10px 0 4px;font-size:1.15em}
+  .scard .combo{font-size:.85em;color:var(--ink2);margin-bottom:10px}
+  .scard .combo span{display:inline-block;background:rgba(255,255,255,.7);border-radius:999px;padding:2px 10px;margin:2px 3px 0 0}
+  .scard p{color:var(--ink2);font-size:.92em;margin-bottom:12px}
+  .scard a{color:var(--brand);font-weight:700;font-size:.92em}
+  /* plugins */
+  .plist{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .pcard{border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.85);
+    background:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.5));
+    backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(30,60,110,.14);display:flex;flex-direction:column}
+  .pcard .shot{position:relative;padding:16px;background:linear-gradient(150deg,#e8f0ff,#dde9fb)}
+  .pcard.rec .shot{background:linear-gradient(150deg,#e6f9f1,#d5f1e4)}
+  .pcard.dom .shot{background:linear-gradient(150deg,#e6f6fb,#d7edf6)}
+  .pcard .shot img{width:100%;aspect-ratio:16/8.5;object-fit:cover;object-position:top;display:block;border-radius:10px;border:2px solid #ffffff;box-shadow:0 10px 26px rgba(30,60,110,.16);transition:transform .35s}
+  .pcard:hover .shot img{transform:scale(1.025)}
+  .pcard .body{padding:18px 22px 20px;display:flex;flex-direction:column;flex:1;background:rgba(255,255,255,.94)}
+  .pcard h3{font-size:1.12em;margin-bottom:2px}
+  .pcard .role{font-size:.82em;color:var(--ink2);margin-bottom:8px}
+  .pcard .repl{align-self:flex-start;font-size:.82em;color:var(--ink2);margin-bottom:9px}
+  .pcard .repl::before{content:"替代 · ";color:var(--brand);font-weight:800}
+  .pcard p{font-size:.9em;color:var(--ink2);flex:1;margin-bottom:11px}
+  .pcard a{color:var(--brand);font-weight:700;font-size:.9em}
+  /* pillars */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .pillar{border-radius:24px;padding:24px 26px;border:1px solid rgba(255,255,255,.85);
+    background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,.45));backdrop-filter:blur(12px)}
+  .pillar h3{margin:8px 0 6px;font-size:1.1em}
+  .pillar p{color:var(--ink2);font-size:.92em}
+  .pillar .ic{font-size:1.7em}
+  /* cta final */
+  .final{margin:64px auto 0;max-width:820px;border-radius:28px;text-align:center;padding:44px 30px;position:relative;overflow:hidden;
+    border:1px solid rgba(255,255,255,.85);
+    background:linear-gradient(140deg,rgba(59,130,246,.14),rgba(6,182,212,.12) 50%,rgba(16,185,129,.14));
+    backdrop-filter:blur(6px);box-shadow:0 30px 70px rgba(30,60,110,.16)}
+  .final h2{font-size:1.7em;font-weight:900;margin-bottom:8px}
+  .final p{color:var(--ink2);margin-bottom:22px}
+  footer{margin-top:56px;padding:34px 0 44px;color:var(--ink2);font-size:.88em;position:relative;z-index:2}
+  footer .cols{display:flex;gap:44px;flex-wrap:wrap;padding-bottom:20px}
+  footer h4{color:var(--ink);font-size:.95em;margin-bottom:8px}
+  footer a{display:block;margin:4px 0}
+  footer a:hover{color:var(--brand)}
+  .copy{border-top:1px solid rgba(23,35,59,.12);padding-top:18px}
+  @media (max-width:960px){
+    h1.head{font-size:2.05em}
+    .topbar a:not(.brand){display:none}
+    .topbar a.brand{display:flex;color:var(--ink)}
+    .stage{height:auto;padding-bottom:10px}
+    .gb1,.gb2{display:none}
+    .gmain{width:94%;position:relative;left:0;transform:none;top:0;margin:0 auto}
+    .t1,.t2,.t3,.t4{display:none}
+    .scene3,.plist,.pillars{grid-template-columns:1fr}
+    .hero{padding-top:26px}
+  }
+</style>
+</head>
+<body>
+
+<div class="blob" style="width:220px;height:220px;background:rgba(59,130,246,.10);left:5%;top:22%"></div>
+<div class="blob" style="width:150px;height:150px;background:rgba(16,185,129,.10);right:9%;top:56%"></div>
+<div class="blob" style="width:130px;height:130px;background:rgba(6,182,212,.10);right:22%;top:10%"></div>
+
+<div class="topbar"><div class="wrap">
+  <span class="brand"><img src="logo.svg" alt="">小驴插件生态</span>
+  <span class="sp"></span>
+  <a href="/00-系列导读.html">导读</a><a href="#plugins">插件</a><a href="/#scenes">场景</a><a href="/01-安装与获取.html">安装与获取</a><a href="https://github.com/xiaolv-suite">GitHub</a>
+</div></div>
+
+<div class="hero">
+  <span class="pill">XIAOLV SUITE · v2026.12.11 · 全本地 · 开源</span>
+  <h1 class="head">八款插件，一枚罗盘，<br>一套<span class="g">全本地</span>的思源效率生态。</h1>
+  <p class="sub">打卡、拾遗、常用、人脉、管家、考试、闪卡、雷切——由共享底座罗盘串联，<span class="ink">数据全部留在你自己的设备上</span>，开源可查，AI 出站先过你的确认。</p>
+  <div class="ctarow">
+    <a class="cta" href="/01-安装与获取.html">安装与获取</a>
+    <a class="quiet" href="/00-系列导读.html">三分钟上手指南 →</a>
+  </div>
+
+  <div class="stage">
+    <div class="glass gabs gb1"><img src="/media/shots/siyuan-glean-light.webp" alt=""></div>
+    <div class="glass gabs gb2"><img src="/media/shots/siyuan-contacts-light.webp" alt=""></div>
+    <div class="glass gmain">
+      <div class="cap"><i></i><i></i><i></i><span>思源笔记 · 日常</span></div>
+      <img src="/media/shots/siyuan-checkin-light.webp" alt="打卡实机">
+    </div>
+    <span class="gtag t1">🧭 罗盘 · 20 项动作</span>
+    <span class="gtag t2">⚡ 雷切 · 三层穿透</span>
+    <span class="gtag t3">🎯 考试 · 真题模考</span>
+    <span class="gtag t4">🏠 管家 · 一物一档</span>
+  </div>
+
+  <div style="display:flex;gap:14px;justify-content:center;margin-top:42px;flex-wrap:wrap">
+    <span style="display:flex;align-items:center;gap:10px;padding:11px 20px;border-radius:18px;font-weight:600;background:rgba(255,255,255,.5);backdrop-filter:blur(10px)"><span style="width:9px;height:9px;border-radius:50%;background:var(--brand);display:inline-block"></span>日常 <span style="color:var(--ink2);font-weight:400;font-size:.84em">打卡 · 管家 · 人脉</span></span>
+    <span style="display:flex;align-items:center;gap:10px;padding:11px 20px;border-radius:18px;font-weight:600;background:rgba(255,255,255,.5);backdrop-filter:blur(10px)"><span style="width:9px;height:9px;border-radius:50%;background:var(--cyan);display:inline-block"></span>写作 <span style="color:var(--ink2);font-weight:400;font-size:.84em">拾遗 · 常用 · 雷切</span></span>
+    <span style="display:flex;align-items:center;gap:10px;padding:11px 20px;border-radius:18px;font-weight:600;background:rgba(255,255,255,.5);backdrop-filter:blur(10px)"><span style="width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block"></span>复习 <span style="color:var(--ink2);font-weight:400;font-size:.84em">闪卡 · 考试 · 打卡</span></span>
+  </div>
+  <p style="text-align:center;margin-top:20px;font-size:.9em;color:var(--ink2)"><span style="color:#0b7a5c;font-weight:800">数据不离开你的电脑</span> · GitHub 可查 · AI 出站需你确认</p>
+</div>
+
+<section id="plugins"><div class="wrap">
+  <div class="kicker">PLUGIN MATRIX · 插件矩阵</div>
+  <h2 class="sec">八款插件 + 共享底座</h2>
+  <p class="secd">按平台层 / 记录层 / 领域层组织：独立可用，装一款即带全套共享底座，装得越多联动越强。</p>
+  <div class="pgroup">
+    <div class="pcard hub base"><div class="shot"><img src="/media/shots/compass-dock-light.webp" alt=""><span class="idx">SHARED BASE · 底座</span></div>
+      <div class="body"><h3>共享底座 · 罗盘与 lv-kit</h3><div class="role">装任何一款，自动带上这一整套</div>
+        <span class="repl">重复配置 · 手动联动 · 云端依赖</span>
+        <p>安装任意一款即自带 lv-kit 共享底座：顶栏罗盘动作坞与无代码工坊、极简统一通知、桌面块助手（Alt+B）、设备分片跨机容灾、生态对账中心与 lvAiGate 隐私闸门——所有共享能力均有独立关闭开关。</p>
+        <a href="/40-插件联动指南.html">了解共享底座 →</a></div></div>
+  </div>
+  <div class="pgroup">
+    <div class="ghead">⚡ 平台层 · 统一切换与工作上下文</div>
+    <div class="pgrid">
+    <div class="pcard rec"><div class="shot"><img src="/media/shots/siyuan-speed-switch-light.webp" alt="雷切"><span class="idx">NO.01 · 平台层</span></div>
+      <div class="body"><h3>雷切</h3><div class="role">统一切换 · 层级脉络 · 片段实验室</div>
+        <span class="repl">页签堆积 · 系列文档翻不清 · CSS 调试风险</span>
+        <p>全能切换器、文档层级脉络、片段实验室与智能悬浮球四合一，解决思源高频操作摩擦——页签再多也回得去，系列文档顺着脉络读，自定义样式有隔离预览。</p>
+        <a href="/10-雷切/10.1-雷切-介绍篇.html">了解雷切 →</a></div></div>
+    </div>
+  </div>
+  <div class="pgroup">
+    <div class="ghead">📝 记录层 · 输入与沉淀</div>
+    <div class="pgrid">
+    <div class="pcard rec"><div class="shot"><img src="/media/shots/siyuan-checkin-light.webp" alt="打卡"><span class="idx">NO.02 · 记录层</span></div>
+      <div class="body"><h3>打卡</h3><div class="role">习惯量化 · 把习惯养在自己的笔记里</div>
+        <span class="repl">数据在他处的打卡 App · 记录与笔记割裂</span>
+        <p>NextHero 英雄卡领今日节奏，5 大打卡类型含专注计时、D-1 连击救赎、写月分片事件账本与「人生热力图」等 5 大回顾视图。</p>
+        <a href="/20-打卡/20.1-打卡-介绍篇.html">了解打卡 →</a></div></div>
+    <div class="pcard rec"><div class="shot"><img src="/media/shots/siyuan-glean-light.webp" alt="拾遗"><span class="idx">NO.03 · 记录层</span></div>
+      <div class="body"><h3>拾遗</h3><div class="role">剪藏阅读 · 让收藏不再吃灰</div>
+        <span class="repl">存了就再也没打开过的收藏库</span>
+        <p>把思源里的剪藏整理成本地读库：6 态阅读生命周期、5 大伴生视图、Ghostreader 与两阶段读库有据问答，还能微信读书导入、金句海报、原位转闪卡。</p>
+        <a href="21-拾遗/21.1-拾遗-介绍篇.html">了解拾遗 →</a></div></div>
+    <div class="pcard rec"><div class="shot"><img src="/media/shots/xiaolv-common-light.webp" alt="常用"><span class="idx">NO.04 · 记录层</span></div>
+      <div class="body"><h3>常用</h3><div class="role">块资产与宏 · 让高频内容变成块资产</div>
+        <span class="repl">孤立死文本式的常用语软件</span>
+        <p>常用语、模板、提示词与代码存成真实思源块资产：8 种原生块形态、6 类动态变量表单、70+ 宏实时求值，随搜随插、来源可回链、失效看得见。</p>
+        <a href="22-常用/22.1-常用-介绍篇.html">了解常用 →</a></div></div>
+    </div>
+  </div>
+  <div class="pgroup">
+    <div class="ghead">🎯 领域层 · 专业与生活</div>
+    <div class="pgrid">
+    <div class="pcard dom"><div class="shot"><img src="/media/shots/siyuan-contacts-light.webp" alt="人脉"><span class="idx">NO.05 · 领域层</span></div>
+      <div class="body"><h3>人脉</h3><div class="role">关系与地图 · 把人放进你的知识库</div>
+        <span class="repl">想不起谁是谁的通讯录</span>
+        <p>一人一文档长进知识库：Cytoscape 关系图谱、全国 3,237 区县离线人脉地图、会前 3 分钟破冰与名册级隐私盾。</p>
+        <a href="30-人脉/30.1-人脉-介绍篇.html">了解人脉 →</a></div></div>
+    <div class="pcard dom"><div class="shot"><img src="/media/shots/siyuan-home-light.webp" alt="管家"><span class="idx">NO.06 · 领域层</span></div>
+      <div class="body"><h3>管家</h3><div class="role">家庭档案 · 一本会主动提醒你的家庭档案</div>
+        <span class="repl">散落在抽屉、相册与记忆里的到期日</span>
+        <p>一物一档 .sy 原生台账 + 统一到期提醒中枢：证件、保单、药品、年检与长辈农历生日，录入一次事实，系统全程盯着。</p>
+        <a href="/31-管家/31.1-管家-介绍篇.html">了解管家 →</a></div></div>
+    <div class="pcard dom"><div class="shot"><img src="/media/shots/siyuan-exam-light.webp" alt="考试"><span class="idx">NO.07 · 领域层</span></div>
+      <div class="body"><h3>考试</h3><div class="role">本地题库 · 题库长在你的知识库里</div>
+        <span class="repl">刷题 App 与笔记两边永远汇不拢</span>
+        <p>每道题都是原生思源块：6 大侧栏备考工作台、9 大公版学科题库集市、全真模考与 A4 双栏印卷，错题一键转 FSRS 闪卡。</p>
+        <a href="32-考试/32.1-考试-介绍篇.html">了解考试 →</a></div></div>
+    <div class="pcard dom"><div class="shot"><img src="/media/shots/siyuan-lv-cards-light.webp" alt="闪卡"><span class="idx">NO.08 · 领域层</span></div>
+      <div class="body"><h3>闪卡</h3><div class="role">FSRS 复习 · 让笔记成为记得住的长期知识</div>
+        <span class="repl">Anki 与笔记两边维护 · 卡片回不去原文</span>
+        <p>全面对齐思源 v3.9 闪卡 V2 协议，用内核原生 FSRS 调度把制卡、复习、练习与统计搬进思源——制卡不出笔记，卡片永远回得了源头。</p>
+        <a href="33-闪卡/33.1-闪卡-介绍篇.html">了解闪卡 →</a></div></div>
+    </div>
+  </section>
+
+<section id="scenes"><div class="wrap">
+  <div class="kicker">SCENARIOS · 场景方案</div>
+  <h2 class="sec">三套场景，开箱即用</h2>
+  <p class="secd">多插件组合好的完整路线，配合罗盘场景与跨插件联动。</p>
+  <div class="scene3">
+    <div class="scard"><div class="em">📚</div><h3>备考一套通</h3><div class="combo"><span>考试</span><span>闪卡</span><span>打卡</span></div>
+      <p>真题模考找漏洞、错题进卡盒按 FSRS 复习、打卡稳住节奏，备考闭环一套通。</p><a href="/50-备考一套通.html">查看方案 →</a></div>
+    <div class="scard"><div class="em">🏡</div><h3>家庭管理一套通</h3><div class="combo"><span>管家</span><span>人脉</span><span>打卡</span></div>
+      <p>一物一档管家里的人与物，人脉记下每位亲友，提醒中枢让家庭事务一件不漏。</p><a href="/51-家庭管理一套通.html">查看方案 →</a></div>
+    <div class="scard"><div class="em">✍️</div><h3>写作工作流</h3><div class="combo"><span>拾遗</span><span>常用</span><span>雷切</span></div>
+      <p>剪藏攒素材、常用宏铺模板、雷切一键切到写作面板，沉浸式创作不断流。</p><a href="/52-写作工作流.html">查看方案 →</a></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">WHY XIAOLV · 为什么选小驴</div>
+  <h2 class="sec">三条底线，写在开头</h2>
+  <p class="secd">不是营销话术，是这套插件从第一行代码就守住的约定。</p>
+  <div class="pillars">
+    <div class="pillar"><div class="ic">🛡️</div><h3>数据永远属于你</h3><p>核心数据基于思源原生文档与块属性，无云端账号依赖；设备独占容灾分片，换机迁移三步完成。</p></div>
+    <div class="pillar"><div class="ic">🔓</div><h3>开源透明</h3><p>全部代码开源在 GitHub xiaolv-suite，无隐藏行为，可审查、可自建。</p></div>
+    <div class="pillar"><div class="ic">🔒</div><h3>隐私闸门 lvAiGate</h3><p>AI 能力统一经隐私闸门把关：不经你确认，笔记内容不出本机。</p></div>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="final">
+  <h2>三分钟，把第一枚插件装进你的思源。</h2>
+  <p>从打卡或雷切开始试水：数据全本地、随装随卸、不碰你现有的任何笔记。</p>
+  <a class="cta" href="/01-安装与获取.html">安装与获取</a>
+  <a class="quiet" href="/00-系列导读.html" style="margin-left:16px">先看新手路线图 →</a>
+</div></div>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><h4>入门</h4><a href="/00-系列导读.html">00 系列导读</a><a href="/01-安装与获取.html">01 安装与获取</a><a href="02-新手路线图.html">02 新手路线图</a><a href="03-交流群与社区指南.html">03 交流群与反馈</a></div>
+    <div><h4>插件</h4><a href="/10-雷切/10.1-雷切-介绍篇.html">雷切</a><a href="/20-打卡/20.1-打卡-介绍篇.html">打卡</a><a href="21-拾遗/21.1-拾遗-介绍篇.html">拾遗</a><a href="22-常用/22.1-常用-介绍篇.html">常用</a></div>
+    <div><h4>领域</h4><a href="30-人脉/30.1-人脉-介绍篇.html">人脉</a><a href="/31-管家/31.1-管家-介绍篇.html">管家</a><a href="32-考试/32.1-考试-介绍篇.html">考试</a><a href="33-闪卡/33.1-闪卡-介绍篇.html">闪卡</a></div>
+    <div><h4>生态</h4><a href="/40-插件联动指南.html">插件联动与共享底座</a><a href="41-AI接入指南.html">AI 接入与隐私闸门</a><a href="42-自动化场景集.html">快捷坞与联动场景集</a></div><div><h4>资源</h4><a href="/资源中心.html">资源与速查中心</a><a href="/60-选型指南.html">选型指南</a><a href="/61-更新日志.html">更新日志</a><a href="/62-快捷键速查.html">快捷键速查</a></div>
+  </div>
+  <div class="copy">思源笔记小驴系列插件 · 全本地 · 共享底座 · 开源透明 · Copyright © 2026 xiaolv-suite</div>
+</div></footer>
+
+</body>
+</html>
