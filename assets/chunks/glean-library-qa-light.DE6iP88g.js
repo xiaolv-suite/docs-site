@@ -1,0 +1,1 @@
+const s="/media/demos/glean-highlight-poster-poster.webp",e="/media/demos/glean-highlight-poster.webm",o="/media/demos/glean-highlight-poster.mp4",t="/media/shots/glean-reader-companion-light.webp",a="/media/shots/glean-library-qa-light.webp";export{s as _,e as a,o as b,t as c,a as d};

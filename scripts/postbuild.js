@@ -1,5 +1,4 @@
-const fs = require('fs');
-const src = 'docs/public/home/index.html';
-const dst = 'docs/.vitepress/dist/index.html';
-if (fs.existsSync(src)) fs.copyFileSync(src, dst);
-console.log('glass homepage applied to dist/index.html');
+const fs=require('fs');const path=require('path');
+function cpdir(src,dst){for(const e of fs.readdirSync(src,{withFileTypes:true})){const sp=path.join(src,e.name),dp=path.join(dst,e.name);if(e.isDirectory()){fs.mkdirSync(dp,{recursive:true});cpdir(sp,dp)}else fs.copyFileSync(sp,dp)}}
+cpdir('docs/.vitepress/dist','.');
+console.log('dist copied to repo root (deployable static site)');
