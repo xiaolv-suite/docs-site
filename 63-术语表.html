@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>术语表 | 小驴思源插件生态</title>
+<meta name="description" content="小驴插件生态术语表：罗盘、lv-kit、块资产、读库、FSRS、隐私闸门等核心概念一句话解释。">
+<style>
+  :root{
+    --ink:#17233b; --ink2:#5d6b85; --brand:#3b82f6; --cyan:#06b6d4; --green:#10b981;
+    --card:#ffffff; --line:#e5e8ee; --soft:#f0f4f9;
+    --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg-wash,linear-gradient(180deg,#fbfdff,#f3f8fb));color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;line-height:1.75}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px}
+  .topbar{height:56px;display:flex;align-items:center;border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.75);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5}
+  .topbar .wrap{width:100%;display:flex;align-items:center;gap:16px}
+  .brand{font-weight:800;display:flex;align-items:center;gap:9px;white-space:nowrap}
+  .brand img{height:20px}
+  .topbar .sp{flex:1}
+  .topbar a{color:#5d6b85;font-size:.9em;margin-left:15px}
+  .topbar a:hover{color:var(--brand)}
+  .pagehead{padding:34px 0 6px}
+  .kick{font-family:var(--mono);font-size:.78em;letter-spacing:.26em;color:#5d6b85;margin-bottom:10px}
+  h1{font-size:2em;font-weight:900;letter-spacing:.01em;margin-bottom:8px}
+  .lead{color:var(--ink2);max-width:44em}
+  section{margin:30px 0 8px}
+  h2{font-size:1.25em;font-weight:800;margin:0 0 14px;padding-left:.8em;position:relative}
+  h2::before{content:"";position:absolute;left:0;top:.15em;bottom:.15em;width:4px;border-radius:2px;
+    background:linear-gradient(180deg,var(--brand),rgba(6,182,212,.8))}
+  .card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:14px 0;
+    box-shadow:0 10px 30px rgba(30,60,110,.07)}
+  table{border-collapse:separate;border-spacing:0;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;font-size:.93em}
+  th{background:var(--soft);font-weight:800;text-align:left}
+  th,td{padding:.55em .9em;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:none}
+  code,.kbd{font-family:var(--mono);font-size:.9em;background:rgba(59,130,246,.09);color:#1d5fd1;border-radius:6px;padding:.12em .5em}
+  .kbd{background:var(--soft);border:1px solid var(--line);box-shadow:0 1px 0 rgba(23,35,59,.12);font-weight:700}
+  .quote{color:#5d6b85;font-style:italic}
+  .g{color:#0b7a5c;font-weight:800}
+  ul{padding-left:1.3em}li{margin:5px 0}
+  .back{margin:44px 0 40px;display:flex;gap:14px;flex-wrap:wrap}
+  .back a{display:inline-block;padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:.92em}
+  .back a:hover{border-color:var(--brand);color:var(--brand)}
+  .note{font-size:.85em;color:#5d6b85;margin-top:8px}
+  @media (max-width:760px){ h1{font-size:1.6em} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span class="brand"><img src="logo.svg" alt="">小驴插件生态</span>
+  <span class="sp"></span>
+  <a href="index.html">官网首页</a><a href="00-系列导读.html">文档导读</a><a href="资源中心.html">资源中心</a><a href="https://github.com/xiaolv-suite">GitHub</a>
+</div></div>
+
+<div class="wrap">
+<div class="pagehead">
+  <div class="kick">XIAOLV SUITE · 资源与速查</div>
+  <h1>术语表</h1>
+  <p class="lead">第一次接触小驴生态，被这些词绊住了？每个词一句话说清。</p>
+</div>
+
+<section>
+<h2>生态与底座</h2>
+<div class="card">
+<table>
+<tr><th style="width:11em">术语</th><th>解释</th></tr>
+<tr><td>罗盘</td><td>共享底座的顶栏统一入口：聚合 20 项内置动作、3 套场景切换与搜索直达。</td></tr>
+<tr><td>快捷动作坞</td><td>罗盘展开的动作面板，支持 4/6/8 格自定义与无代码工坊。</td></tr>
+<tr><td>lv-kit</td><td>8 款插件共用的轻量底座分包：通知、容灾、块助手、隐私闸门等共享能力都在这里。</td></tr>
+<tr><td>无代码动作工坊</td><td>不写脚本自定义动作：模板速记、直达目标、绑定命令、组合宏四类，可导出导入配置。</td></tr>
+<tr><td>组合宏</td><td>把 2–3 个已有动作串成一条自动化流程，按步执行。</td></tr>
+<tr><td>lvAiGate（隐私闸门）</td><td>AI 能力的统一出站把关：不经你确认，笔记内容不出本机。</td></tr>
+<tr><td>跨机容灾</td><td>按设备分片保存各插件快照（近 3 版轮转），换机/重装可对比恢复，自动剥离密钥。</td></tr>
+<tr><td>生态对账</td><td>一站式清理同步冲突副本、空壳文档、重复剪藏的治理工具。</td></tr>
+</table>
+</div>
+</section>
+<section>
+<h2>各插件核心概念</h2>
+<div class="card">
+<table>
+<tr><th style="width:11em">术语</th><th>解释</th></tr>
+<tr><td>NextHero 英雄卡</td><td>打卡的今日主视图：今天的习惯目标浓缩成一张卡。</td></tr>
+<tr><td>D-1 连击救赎</td><td>昨天断签了？今天补上昨天的打卡，连击不断。</td></tr>
+<tr><td>写月分片</td><td>按「年-月」分片存储记录事件，长期使用不卡顿。</td></tr>
+<tr><td>读库 · 6 态</td><td>拾遗把剪藏分为 6 个阅读状态管理，从「待分拣」到「沉淀」。</td></tr>
+<tr><td>伴生视图（5 大）</td><td>拾遗伴读阅读器旁的 5 个辅助视图（高亮、摘录等）。</td></tr>
+<tr><td>Ghostreader</td><td>拾遗的 AI 伴读：划选内容行内提问。</td></tr>
+<tr><td>有据问答</td><td>只基于你读库内容回答，答案附出处。</td></tr>
+<tr><td>块资产</td><td>常用插件：把常用语存成真实思源块，可双链、可溯源。</td></tr>
+<tr><td>动态变量表单</td><td>插入模板时填空：文本框、下拉、日期选择器三种交互。</td></tr>
+<tr><td>关系图谱</td><td>人脉的 Cytoscape 可视化：谁引荐谁、谁和谁一圈。</td></tr>
+<tr><td>一物一档</td><td>管家的原则：每个物品/证件一份独立思源文档台账。</td></tr>
+<tr><td>题面指纹</td><td>考试的防漂移机制：题库更新后题目内容不变。</td></tr>
+<tr><td>attempt-shards</td><td>考试的写月分片作答记录，长期刷题不卡顿。</td></tr>
+<tr><td>FSRS</td><td>现代间隔复习算法：闪卡用内核原生 FSRS 排期，快忘时精准再现。</td></tr>
+</table>
+</div>
+</section>
+
+<div class="back">
+  <a href="资源中心.html">← 返回资源中心</a>
+  <a href="index.html">官网首页</a>
+  <a href="03-交流群与社区指南.html">交流群与反馈</a>
+</div>
+</div>
+<div style="max-width:1152px;margin:0 auto;padding:0 24px 30px" data-xlv-banner><div style="border:1px solid var(--vp-c-divider);border-radius:14px;padding:16px 22px;background:linear-gradient(120deg,rgba(59,130,246,.07),rgba(16,185,129,.07));display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="font-size:1.1em">💬</span><span style="flex:1;min-width:220px;color:var(--vp-c-text-2);font-size:.92em">用得顺手，或者遇到问题——都欢迎进<b style="color:var(--vp-c-text-1)">交流群</b>聊聊，或在 <b style="color:var(--vp-c-text-1)">GitHub</b> 提个 Issue。</span><a href="/03-%E4%BA%A4%E6%B5%81%E7%BE%A4%E4%B8%8E%E7%A4%BE%E5%8C%BA%E6%8C%87%E5%8D%97.html" style="display:inline-block;padding:8px 18px;border-radius:999px;background:linear-gradient(135deg,#3b82f6,#1d5fd1);color:#fff;font-weight:700;font-size:.88em">交流群与反馈</a><a href="https://github.com/xiaolv-suite/issues" style="display:inline-block;padding:8px 18px;border-radius:999px;border:1px solid var(--vp-c-divider);color:var(--vp-c-text-2);font-weight:700;font-size:.88em">GitHub Issues</a></div></div>
+</body>
+</html>

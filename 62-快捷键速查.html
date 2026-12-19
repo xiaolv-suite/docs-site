@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快捷键速查 | 小驴思源插件生态</title>
+<meta name="description" content="小驴插件生态快捷键速查表：块助手 Alt+B、雷切动作画板、罗盘 20 项动作快捷字与搜索短别名。">
+<style>
+  :root{
+    --ink:#17233b; --ink2:#5d6b85; --brand:#3b82f6; --cyan:#06b6d4; --green:#10b981;
+    --card:#ffffff; --line:#e5e8ee; --soft:#f0f4f9;
+    --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg-wash,linear-gradient(180deg,#fbfdff,#f3f8fb));color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;line-height:1.75}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px}
+  .topbar{height:56px;display:flex;align-items:center;border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.75);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5}
+  .topbar .wrap{width:100%;display:flex;align-items:center;gap:16px}
+  .brand{font-weight:800;display:flex;align-items:center;gap:9px;white-space:nowrap}
+  .brand img{height:20px}
+  .topbar .sp{flex:1}
+  .topbar a{color:#5d6b85;font-size:.9em;margin-left:15px}
+  .topbar a:hover{color:var(--brand)}
+  .pagehead{padding:34px 0 6px}
+  .kick{font-family:var(--mono);font-size:.78em;letter-spacing:.26em;color:#5d6b85;margin-bottom:10px}
+  h1{font-size:2em;font-weight:900;letter-spacing:.01em;margin-bottom:8px}
+  .lead{color:var(--ink2);max-width:44em}
+  section{margin:30px 0 8px}
+  h2{font-size:1.25em;font-weight:800;margin:0 0 14px;padding-left:.8em;position:relative}
+  h2::before{content:"";position:absolute;left:0;top:.15em;bottom:.15em;width:4px;border-radius:2px;
+    background:linear-gradient(180deg,var(--brand),rgba(6,182,212,.8))}
+  .card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:14px 0;
+    box-shadow:0 10px 30px rgba(30,60,110,.07)}
+  table{border-collapse:separate;border-spacing:0;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;font-size:.93em}
+  th{background:var(--soft);font-weight:800;text-align:left}
+  th,td{padding:.55em .9em;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:none}
+  code,.kbd{font-family:var(--mono);font-size:.9em;background:rgba(59,130,246,.09);color:#1d5fd1;border-radius:6px;padding:.12em .5em}
+  .kbd{background:var(--soft);border:1px solid var(--line);box-shadow:0 1px 0 rgba(23,35,59,.12);font-weight:700}
+  .quote{color:#5d6b85;font-style:italic}
+  .g{color:#0b7a5c;font-weight:800}
+  ul{padding-left:1.3em}li{margin:5px 0}
+  .back{margin:44px 0 40px;display:flex;gap:14px;flex-wrap:wrap}
+  .back a{display:inline-block;padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:.92em}
+  .back a:hover{border-color:var(--brand);color:var(--brand)}
+  .note{font-size:.85em;color:#5d6b85;margin-top:8px}
+  @media (max-width:760px){ h1{font-size:1.6em} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span class="brand"><img src="logo.svg" alt="">小驴插件生态</span>
+  <span class="sp"></span>
+  <a href="index.html">官网首页</a><a href="00-系列导读.html">文档导读</a><a href="资源中心.html">资源中心</a><a href="https://github.com/xiaolv-suite">GitHub</a>
+</div></div>
+
+<div class="wrap">
+<div class="pagehead">
+  <div class="kick">XIAOLV SUITE · 资源与速查</div>
+  <h1>快捷键速查</h1>
+  <p class="lead">全部快捷键一页打尽，可打印贴在手边。部分动作支持在罗盘设置中自定义绑定（A–Z）。</p>
+</div>
+
+<section>
+<h2>全局</h2>
+<div class="card">
+<table>
+<tr><th style="width:9em">快捷键</th><th>作用</th></tr>
+<tr><td><span class="kbd">Alt</span> + <span class="kbd">B</span></td><td>呼出/收起桌面块助手（需在设置中开启；默认关闭，零打扰）</td></tr>
+<tr><td><span class="kbd">Ctrl</span> + <span class="kbd">K</span></td><td>雷切动作画板</td></tr>
+</table>
+<p class="note">块助手启用后支持双击胶囊触发动作定制，检测到思源反链快捷键冲突时会让位。</p>
+</div>
+</section>
+<section>
+<h2>罗盘动作坞 · 20 项动作快捷字</h2>
+<div class="card">
+<p>在罗盘搜索框直接敲 <b>2 位字母短别名</b>回车，瞬间直达动作；主坞动作也可绑定单字母 A–Z 快捷键（桌面端，自动屏蔽保留键）。</p>
+<table>
+<tr><th>分组</th><th>动作 · 快捷字</th></tr>
+<tr><td>速记与日记（6）</td><td>一键记事 <code>js</code> · LifeLog <code>ll</code> · 剪贴入库 <code>jt</code> · 日记底部 <code>rj</code> · 今日回顾 <code>hg</code> · 灵感草稿 <code>cg</code></td></tr>
+<tr><td>全生态直达（6）</td><td>开始闪卡 <code>sk</code> · 快速打卡 <code>dk</code> · 记人脉互动 <code>rm</code> · 管家记一笔 <code>gj</code> · 拾遗收件箱 <code>sy</code> · 雷切分栏 <code>lq</code>（桌面）</td></tr>
+<tr><td>思源效率（5）</td><td>任务管理 <code>rw</code> · 新建任务 <code>xj</code> · 随机漫步 <code>mb</code> · 重新加载 <code>sx</code>（桌面）· 立即同步 <code>tb</code></td></tr>
+<tr><td>系统与维护（3）</td><td>生态对账 <code>dz</code>（桌面）· 联合备份 <code>bf</code>（桌面）· 块助手库 <code>zs</code></td></tr>
+</table>
+<p class="note">日常/写作/复习 3 套场景组可一键切换预设；4/6/8 格坞位桌面端支持拖拽排序与单字母绑定，手机端为大按钮点按。</p>
+</div>
+</section>
+<section>
+<h2>安装与迁移</h2>
+<div class="card">
+<p>部分插件的安装入口与快捷字对应关系、以及从其他工具迁移的完整步骤，见<a href="01-安装与获取.html">安装与获取</a>与<a href="64-迁移指南.html">迁移指南</a>。</p>
+</div>
+</section>
+
+<div class="back">
+  <a href="资源中心.html">← 返回资源中心</a>
+  <a href="index.html">官网首页</a>
+  <a href="03-交流群与社区指南.html">交流群与反馈</a>
+</div>
+</div>
+<div style="max-width:1152px;margin:0 auto;padding:0 24px 30px" data-xlv-banner><div style="border:1px solid var(--vp-c-divider);border-radius:14px;padding:16px 22px;background:linear-gradient(120deg,rgba(59,130,246,.07),rgba(16,185,129,.07));display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="font-size:1.1em">💬</span><span style="flex:1;min-width:220px;color:var(--vp-c-text-2);font-size:.92em">用得顺手，或者遇到问题——都欢迎进<b style="color:var(--vp-c-text-1)">交流群</b>聊聊，或在 <b style="color:var(--vp-c-text-1)">GitHub</b> 提个 Issue。</span><a href="/03-%E4%BA%A4%E6%B5%81%E7%BE%A4%E4%B8%8E%E7%A4%BE%E5%8C%BA%E6%8C%87%E5%8D%97.html" style="display:inline-block;padding:8px 18px;border-radius:999px;background:linear-gradient(135deg,#3b82f6,#1d5fd1);color:#fff;font-weight:700;font-size:.88em">交流群与反馈</a><a href="https://github.com/xiaolv-suite/issues" style="display:inline-block;padding:8px 18px;border-radius:999px;border:1px solid var(--vp-c-divider);color:var(--vp-c-text-2);font-weight:700;font-size:.88em">GitHub Issues</a></div></div>
+</body>
+</html>

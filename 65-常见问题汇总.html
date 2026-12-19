@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>常见问题汇总 | 小驴思源插件生态</title>
+<meta name="description" content="小驴插件生态常见问题：数据存哪、是否上传、能否单装、如何安装 Release 直装版、如何备份迁移。">
+<style>
+  :root{
+    --ink:#17233b; --ink2:#5d6b85; --brand:#3b82f6; --cyan:#06b6d4; --green:#10b981;
+    --card:#ffffff; --line:#e5e8ee; --soft:#f0f4f9;
+    --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg-wash,linear-gradient(180deg,#fbfdff,#f3f8fb));color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;line-height:1.75}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px}
+  .topbar{height:56px;display:flex;align-items:center;border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.75);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5}
+  .topbar .wrap{width:100%;display:flex;align-items:center;gap:16px}
+  .brand{font-weight:800;display:flex;align-items:center;gap:9px;white-space:nowrap}
+  .brand img{height:20px}
+  .topbar .sp{flex:1}
+  .topbar a{color:#5d6b85;font-size:.9em;margin-left:15px}
+  .topbar a:hover{color:var(--brand)}
+  .pagehead{padding:34px 0 6px}
+  .kick{font-family:var(--mono);font-size:.78em;letter-spacing:.26em;color:#5d6b85;margin-bottom:10px}
+  h1{font-size:2em;font-weight:900;letter-spacing:.01em;margin-bottom:8px}
+  .lead{color:var(--ink2);max-width:44em}
+  section{margin:30px 0 8px}
+  h2{font-size:1.25em;font-weight:800;margin:0 0 14px;padding-left:.8em;position:relative}
+  h2::before{content:"";position:absolute;left:0;top:.15em;bottom:.15em;width:4px;border-radius:2px;
+    background:linear-gradient(180deg,var(--brand),rgba(6,182,212,.8))}
+  .card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:14px 0;
+    box-shadow:0 10px 30px rgba(30,60,110,.07)}
+  table{border-collapse:separate;border-spacing:0;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;font-size:.93em}
+  th{background:var(--soft);font-weight:800;text-align:left}
+  th,td{padding:.55em .9em;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:none}
+  code,.kbd{font-family:var(--mono);font-size:.9em;background:rgba(59,130,246,.09);color:#1d5fd1;border-radius:6px;padding:.12em .5em}
+  .kbd{background:var(--soft);border:1px solid var(--line);box-shadow:0 1px 0 rgba(23,35,59,.12);font-weight:700}
+  .quote{color:#5d6b85;font-style:italic}
+  .g{color:#0b7a5c;font-weight:800}
+  ul{padding-left:1.3em}li{margin:5px 0}
+  .back{margin:44px 0 40px;display:flex;gap:14px;flex-wrap:wrap}
+  .back a{display:inline-block;padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:.92em}
+  .back a:hover{border-color:var(--brand);color:var(--brand)}
+  .note{font-size:.85em;color:#5d6b85;margin-top:8px}
+  @media (max-width:760px){ h1{font-size:1.6em} }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span class="brand"><img src="logo.svg" alt="">小驴插件生态</span>
+  <span class="sp"></span>
+  <a href="index.html">官网首页</a><a href="00-系列导读.html">文档导读</a><a href="资源中心.html">资源中心</a><a href="https://github.com/xiaolv-suite">GitHub</a>
+</div></div>
+
+<div class="wrap">
+<div class="pagehead">
+  <div class="kick">XIAOLV SUITE · 资源与速查</div>
+  <h1>常见问题汇总</h1>
+  <p class="lead">跨插件最常被问到的十个问题，一页说清。</p>
+</div>
+
+<section>
+<div class="card">
+<h3 style="font-size:1.02em">Q1 · 我的数据存在哪里？会上传吗？</h3>
+<p>核心数据全部基于思源原生文档与块属性，存在你自己的思源工作区里。AI 能力统一经 lvAiGate 隐私闸门：不经你确认，笔记内容不出本机。</p>
+</div>
+<div class="card">
+<h3 style="font-size:1.02em">Q2 · 可以只装一款吗？</h3>
+<p>可以，每款都独立可用。且装任意一款即自带 lv-kit 共享底座（罗盘、通知、容灾等），所有共享能力均有独立关闭开关。</p>
+</div>
+<div class="card">
+<h3 style="font-size:1.02em">Q3 · 支持哪些思源版本？</h3>
+<p>全生态兼容 SiYuan 3.8.4 ~ 3.9+；闪卡对齐 3.9 闪卡 V2 协议。</p>
+</div>
+<div class="card">
+<h3 style="font-size:1.02em">Q4 · 为什么有的插件在集市搜不到？</h3>
+<p>打卡、拾遗、常用、人脉、雷切已上架思源官方集市；管家、考试、闪卡当前为 Release 直装（集市通道开放中，见<a href="01-安装与获取.html">安装与获取</a>）。</p>
+</div>
+<div class="card">
+<h3 style="font-size:1.02em">Q5 · 换电脑/重装后数据会丢吗？</h3>
+<p>不会。跨机容灾按设备分片保存快照（近 3 版轮转、自动剥离密钥），恢复向导支持多设备对比合并；思源本身同步也会带走插件数据。</p>
+</div>
+<div class="card">
+<h3 style="font-size:1.02em">Q6 · AI 功能会把我的笔记传出去吗？</h3>
+<p>所有 AI 调用统一经 lvAiGate 隐私闸门，出站需你确认；且可完全离线使用（本地模型）。详见<a href="41-AI接入指南.html">AI 接入与隐私闸门</a>。</p>
+</div>
+<div class="card">
+<h3 style="font-size:1.02em">Q7 · 插件免费吗？</h3>
+<p>全生态开源（GitHub xiaolv-suite），核心功能免费。</p>
+</div>
+<div class="card">
+<h3 style="font-size:1.02em">Q8 · 各插件的完整功能列表在哪？</h3>
+<p>每款插件的「功能详解」页（如<a href="20-打卡/20.3-打卡-功能详解.html">打卡功能详解</a>），本站插件矩阵页可直达。</p>
+</div>
+<div class="card">
+<h3 style="font-size:1.02em">Q9 · 遇到问题怎么反馈？</h3>
+<p><a href="03-交流群与社区指南.html">交流群与反馈</a>页面有群入口与反馈模板；GitHub Issues 亦可。</p>
+</div>
+<div class="card">
+<h3 style="font-size:1.02em">Q10 · 多设备一起用，会不会冲突？</h3>
+<p>跨机容灾按设备分片（设备级互斥锁防并发覆盖），恢复向导可多设备对比合并，恢复前自动备份本机。</p>
+</div>
+</section>
+
+<div class="back">
+  <a href="资源中心.html">← 返回资源中心</a>
+  <a href="index.html">官网首页</a>
+  <a href="03-交流群与社区指南.html">交流群与反馈</a>
+</div>
+</div>
+<div style="max-width:1152px;margin:0 auto;padding:0 24px 30px" data-xlv-banner><div style="border:1px solid var(--vp-c-divider);border-radius:14px;padding:16px 22px;background:linear-gradient(120deg,rgba(59,130,246,.07),rgba(16,185,129,.07));display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="font-size:1.1em">💬</span><span style="flex:1;min-width:220px;color:var(--vp-c-text-2);font-size:.92em">用得顺手，或者遇到问题——都欢迎进<b style="color:var(--vp-c-text-1)">交流群</b>聊聊，或在 <b style="color:var(--vp-c-text-1)">GitHub</b> 提个 Issue。</span><a href="/03-%E4%BA%A4%E6%B5%81%E7%BE%A4%E4%B8%8E%E7%A4%BE%E5%8C%BA%E6%8C%87%E5%8D%97.html" style="display:inline-block;padding:8px 18px;border-radius:999px;background:linear-gradient(135deg,#3b82f6,#1d5fd1);color:#fff;font-weight:700;font-size:.88em">交流群与反馈</a><a href="https://github.com/xiaolv-suite/issues" style="display:inline-block;padding:8px 18px;border-radius:999px;border:1px solid var(--vp-c-divider);color:var(--vp-c-text-2);font-weight:700;font-size:.88em">GitHub Issues</a></div></div>
+</body>
+</html>
