@@ -11,7 +11,69 @@ export default defineConfig({
   themeConfig: {
     siteTitle: '小驴思源插件生态',
     logo: '/logo.svg',
-    search: { provider: 'local', options: { translations: { search: { placeholder: '搜索文档' } } } },
+    search: {
+      provider: 'local',
+      options: {
+        translations: {
+          button: { buttonText: '搜索文档', buttonAriaLabel: '搜索文档' },
+          modal: {
+            noResultsText: '未找到结果',
+            resetButtonTitle: '清空条件',
+            footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' }
+          }
+        }
+      }
+    },
+    nav: [
+      { text: '首页', link: '/' },
+      {
+        text: '导读与入门',
+        items: [
+          { text: '00 系列导读', link: '/00-系列导读' },
+          { text: '01 安装与获取', link: '/01-安装与获取' },
+          { text: '02 新手路线图', link: '/02-新手路线图' },
+          { text: '03 交流群与反馈', link: '/03-交流群与社区指南' }
+        ]
+      },
+      {
+        text: '核心插件矩阵',
+        items: [
+          { text: '10 雷切 · 切换脉络实验室', link: '/10-雷切/10.1-雷切-介绍篇' },
+          { text: '20 打卡 · 习惯量化', link: '/20-打卡/20.1-打卡-介绍篇' },
+          { text: '21 拾遗 · 剪藏阅读', link: '/21-拾遗/21.1-拾遗-介绍篇' },
+          { text: '22 常用 · 块资产与宏', link: '/22-常用/22.1-常用-介绍篇' },
+          { text: '30 人脉 · 关系与地图', link: '/30-人脉/30.1-人脉-介绍篇' },
+          { text: '31 管家 · 家庭档案', link: '/31-管家/31.1-管家-介绍篇' },
+          { text: '32 考试 · 真题自测', link: '/32-考试/32.1-考试-介绍篇' },
+          { text: '33 闪卡 · FSRS复习', link: '/33-闪卡/33.1-闪卡-介绍篇' }
+        ]
+      },
+      {
+        text: '生态与场景',
+        items: [
+          { text: '40 插件联动与共享底座', link: '/40-插件联动指南' },
+          { text: '41 AI 接入与隐私闸门', link: '/41-AI接入指南' },
+          { text: '42 快捷坞与联动场景集', link: '/42-自动化场景集' },
+          { text: '50 备考一套通', link: '/50-备考一套通' },
+          { text: '51 家庭管理一套通', link: '/51-家庭管理一套通' },
+          { text: '52 写作工作流', link: '/52-写作工作流' }
+        ]
+      },
+      {
+        text: '资源与速查',
+        items: [
+          { text: '资源与速查中心', link: '/资源中心' },
+          { text: '选型指南', link: '/60-选型指南' },
+          { text: '更新日志', link: '/61-更新日志' },
+          { text: '快捷键速查', link: '/62-快捷键速查' },
+          { text: '术语表', link: '/63-术语表' },
+          { text: '迁移指南', link: '/64-迁移指南' },
+          { text: '常见问题汇总', link: '/65-常见问题汇总' },
+          { text: '演示中心', link: '/66-演示中心' },
+          { text: '对比参考', link: '/67-对比参考' }
+        ]
+      }
+    ],
     outline: { level: [2, 3], label: '页面导航' },
     docFooter: { prev: '上一篇', next: '下一篇' },
     lastUpdated: false,
